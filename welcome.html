@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Orchipetals</title>
+<style>
+  /* ===== Colors (edit these to restyle everything) ===== */
+  :root {
+    --pink: #ff9ecb;
+    --pink-dark: #e86fa8;
+    --purple: #b79cff;
+    --purple-dark: #8d6df0;
+    --blue: #9ed8ff;
+    --blue-dark: #5bb5ee;
+    --yellow: #ffe58a;
+    --yellow-dark: #f2c53d;
+    --ink: #5a4a7a;
+    --bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    /* Works offline: uses rounded/bubbly fonts already on your Mac, with safe fallbacks */
+    font-family: "Chalkboard SE", "Marker Felt", "Arial Rounded MT Bold", "Comic Sans MS", ui-rounded, system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== Floating pixel stars ===== */
+  #sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute;
+    image-rendering: pixelated;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(0.7) rotate(8deg); opacity: 0.55; }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 20px 40px;
+    text-align: center;
+  }
+
+  /* ===== Header ===== */
+  .tagline {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid var(--yellow-dark);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 0 var(--yellow-dark);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 4.6rem);
+    line-height: 1.05;
+    color: var(--purple-dark);
+    /* jelly-style layered text */
+    text-shadow:
+      0 3px 0 var(--purple),
+      0 6px 0 var(--pink),
+      0 9px 0 var(--pink-dark),
+      0 14px 18px rgba(141, 109, 240, 0.35);
+    animation: jiggle 4s ease-in-out infinite;
+  }
+  @keyframes jiggle {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.03, 0.97); }
+  }
+
+  .subtitle {
+    margin: 34px auto 0;
+    max-width: 520px;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  /* ===== Gallery cards ===== */
+  .rooms {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 26px;
+  }
+
+  .room {
+    --c: var(--pink);
+    --cd: var(--pink-dark);
+    background: #fff;
+    border: 4px solid var(--c);
+    border-radius: 28px;
+    padding: 24px 18px 22px;
+    box-shadow: 0 8px 0 var(--cd);
+    transition: transform 0.2s;
+  }
+  .room:hover { transform: translateY(-4px) rotate(-1deg); }
+  .room:nth-child(2) { --c: var(--purple); --cd: var(--purple-dark); }
+  .room:nth-child(3) { --c: var(--blue);   --cd: var(--blue-dark); }
+  .room:nth-child(4) { --c: var(--yellow); --cd: var(--yellow-dark); }
+
+  .room .emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+  .room h2 { font-size: 1.4rem; margin-bottom: 8px; }
+  .room p { font-size: 0.98rem; line-height: 1.5; margin-bottom: 18px; min-height: 3em; }
+
+  /* ===== Jelly buttons ===== */
+  .jelly {
+    display: inline-block;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 1.05rem;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 3px solid var(--cd);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, white) 0%, var(--c) 55%, var(--cd) 130%);
+    box-shadow:
+      inset 0 5px 8px rgba(255, 255, 255, 0.75),
+      inset 0 -4px 6px rgba(0, 0, 0, 0.12),
+      0 5px 0 var(--cd);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .jelly:hover { animation: wobble 0.5s; }
+  .jelly:active { transform: translateY(4px); box-shadow: inset 0 5px 8px rgba(255,255,255,.75), 0 1px 0 var(--cd); }
+  @keyframes wobble {
+    0%   { transform: scale(1, 1); }
+    25%  { transform: scale(1.12, 0.88); }
+    50%  { transform: scale(0.92, 1.08); }
+    75%  { transform: scale(1.05, 0.96); }
+    100% { transform: scale(1, 1); }
+  }
+  .jelly:focus-visible { outline: 4px dashed var(--ink); outline-offset: 4px; }
+
+  footer {
+    margin-top: 56px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sky" aria-hidden="true"></div>
+
+<main>
+  <span class="tagline">✦ open every day, 24 hours ✦</span>
+  <h1>Welcome to<br>Orchipetals!</h1>
+  <p class="subtitle">
+    Come on in and wander around. Pick a room below and we'll take you there. 
+  </p>
+
+  <!--
+    HOW TO ADD YOUR REAL LINKS:
+    Change each href="#" to your site's file or address.
+    Offline example (same folder):   href="room1.html"
+    Online example:                   href="https://yourname.github.io/room1"
+    To add a new room, copy one whole <section class="room"> block.
+  -->
+  <div class="rooms">
+
+    <section class="room">
+      <span class="emoji">🖼️</span>
+      <h2>Photo Booth</h2>
+      <p>Take some photos and have fun!</p>
+      <a class="jelly" href="https://orchipetals.vercel.app/#home">Enter ✦</a>
+    </section>
+
+    <section class="room">
+      <span class="emoji">🎀</span>
+      <h2>Room Two</h2>
+      <p>Coming soon!</p>
+      <a class="jelly" href="#">Enter ✦</a>
+    </section>
+
+    <section class="room">
+      <span class="emoji">🌙</span>
+      <h2>Room Three</h2>
+      <p>Coming soon!</p>
+      <a class="jelly" href="#">Enter ✦</a>
+    </section>
+
+    <section class="room">
+      <span class="emoji">⭐</span>
+      <h2>Paper Lanterns</h2>
+      <p>Random thoughts, untold stories, and confessions.</p>
+      <a class="jelly" href="https://paperlantern-cb8a0.web.app/">Enter ✦</a>
+    </section>
+
+  </div>
+
+  <footer>made with 💜 by us · thanks for visiting!</footer>
+</main>
+
+<script>
+  // Draws little pixel-art stars scattered in the background (no images needed, works offline)
+  (function () {
+    var pattern = [
+      "...#...",
+      "...#...",
+      ".#####.",
+      "#######",
+      ".#####.",
+      "..#.#..",
+      ".#...#."
+    ];
+    var colors = ["#ff9ecb", "#b79cff", "#9ed8ff", "#ffe58a"];
+    var sky = document.getElementById("sky");
+
+    function makeStar(color) {
+      var size = 7, rects = "";
+      for (var y = 0; y < size; y++)
+        for (var x = 0; x < size; x++)
+          if (pattern[y][x] === "#")
+            rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 7" shape-rendering="crispEdges" fill="' + color + '">' + rects + '</svg>';
+    }
+
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement("div");
+      var px = 14 + Math.floor(Math.random() * 3) * 7; // 14, 21, or 28 px
+      s.className = "star";
+      s.style.width = px + "px";
+      s.style.height = px + "px";
+      s.style.left = Math.random() * 96 + "%";
+      s.style.top = Math.random() * 96 + "%";
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+      s.style.animationDuration = (2 + Math.random() * 3).toFixed(2) + "s";
+      s.innerHTML = makeStar(colors[i % colors.length]);
+      sky.appendChild(s);
+    }
+  })();
+</script>
+
+</body>
+</html>
